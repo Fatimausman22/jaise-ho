@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8F4EE"/>
+      <stop offset="100%" stop-color="#E7E2DC"/>
+    </linearGradient>
+    <linearGradient id="charcoalHood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3E3B3C"/>
+      <stop offset="100%" stop-color="#262324"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg4)"/>
+  <ellipse cx="300" cy="702" rx="180" ry="20" fill="#1A1716" opacity="0.14"/>
+  <!-- Structured Hood -->
+  <path d="M222 194 C228 122, 260 100, 300 100 C340 100, 372 122, 378 194 C346 218, 254 218, 222 194 Z" fill="#2E2B2C" stroke="#1E1C1D" stroke-width="2"/>
+  <path d="M244 194 C250 144, 272 126, 300 126 C328 126, 350 144, 356 194 Z" fill="#1D1B1C"/>
+  <!-- Boxy Heavyweight Men's Winter Hoodie -->
+  <path d="M220 194 C162 206, 108 278, 90 530 L166 540 L192 354 L184 638 C242 650, 358 650, 416 638 L408 354 L434 540 L510 530 C492 278, 438 206, 380 194 C346 216, 254 216, 220 194 Z" fill="url(#charcoalHood)" stroke="#1E1C1D" stroke-width="2"/>
+  <!-- Minimalist Chest Stitch Emblem -->
+  <text x="355" y="310" text-anchor="middle" fill="#E9DCBC" font-family="Georgia, serif" font-size="13" letter-spacing="2" opacity="0.85">JH</text>
+  <!-- Kangaroo Pocket -->
+  <path d="M216 474 H384 L396 578 H204 Z" fill="#2F2C2D" stroke="#1E1C1D" stroke-width="2"/>
+  <!-- Ribbed Cuffs & Hem -->
+  <rect x="90" y="506" width="76" height="34" rx="6" fill="#222021"/>
+  <rect x="434" y="506" width="76" height="34" rx="6" fill="#222021"/>
+  <rect x="184" y="612" width="232" height="30" rx="6" fill="#222021"/>
+  <text x="300" y="758" text-anchor="middle" fill="#512D45" font-family="Georgia, serif" font-size="18" letter-spacing="3">JAISE HO · HEAVYWEIGHT HOODIE</text>
+</svg>

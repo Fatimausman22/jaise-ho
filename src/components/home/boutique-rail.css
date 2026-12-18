@@ -1,0 +1,117 @@
+/* Jaise Ho — User-Friendly Curved Gold Rail Hero (Real Jaise Ho Products) */
+.jh-rail-section {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #FAF7F2 0%, #F8F4EE 100%);
+  border-bottom: 1px solid #E6DED4;
+  overflow: hidden;
+}
+
+.jh-rail-track-wrap {
+  position: relative;
+  width: 100%;
+  height: 455px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.jh-rail-track-wrap.dragging {
+  cursor: grabbing;
+}
+
+@media (max-width: 640px) {
+  .jh-rail-track-wrap {
+    height: 410px;
+  }
+}
+
+.jh-rail-curve-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.jh-hanger-slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  z-index: 2;
+}
+
+.jh-hanger-slot.is-hovered {
+  z-index: 10;
+}
+
+.jh-hanger-sway {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.jh-hanger-card {
+  position: relative;
+  width: 204px;
+  margin-left: -102px;
+  padding-top: 26px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 50% 0;
+}
+
+@media (max-width: 640px) {
+  .jh-hanger-card {
+    width: 176px;
+    margin-left: -88px;
+  }
+}
+
+.jh-hanger-slot.is-hovered .jh-hanger-card {
+  transform: translateY(8px) scale(1.07);
+}
+
+.jh-hanger-hook {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.jh-hanger-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid #E6DED4;
+  box-shadow: 0 12px 26px -14px rgba(59, 31, 50, 0.28);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.jh-hanger-slot.is-hovered .jh-hanger-frame {
+  border-color: #512D45;
+  box-shadow: 0 22px 38px -14px rgba(81, 45, 69, 0.38);
+}
+
+.jh-hanger-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #F6F1E7;
+  color: #262322;
+  border: 1px solid rgba(81, 45, 69, 0.16);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(38, 35, 34, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jh-hanger-card,
+  .jh-hanger-frame {
+    transition-duration: 0ms !important;
+  }
+}

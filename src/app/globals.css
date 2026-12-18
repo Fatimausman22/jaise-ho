@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ivory: #F8F4EE;
+  --color-plum: #512D45;
+  --color-plum-dark: #3B1F32;
+  --color-plum-soft: #6D3F5E;
+  --color-terracotta: #C9785D;
+  --color-terracotta-dark: #A95D44;
+  --color-sage: #A8B5A0;
+  --color-sage-soft: #E5EAE2;
+  --color-charcoal: #262322;
+  --color-muted: #5E5854;
+  --color-muted-light: #77716D;
+  --color-surface: #FFFFFF;
+  --color-border: #E6DED4;
+
+  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, Cambria, serif;
+}
+
+:root {
+  --background: #F8F4EE;
+  --foreground: #262322;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid #512D45;
+  outline-offset: 2px;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}

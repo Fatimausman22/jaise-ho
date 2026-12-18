@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8F3EC"/>
+      <stop offset="100%" stop-color="#EAE0D5"/>
+    </linearGradient>
+    <linearGradient id="mocha" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8B6350"/>
+      <stop offset="100%" stop-color="#6B4A3A"/>
+    </linearGradient>
+    <pattern id="rib2" width="12" height="20" patternUnits="userSpaceOnUse">
+      <line x1="6" y1="0" x2="6" y2="20" stroke="#57392B" stroke-width="1.5" opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg2)"/>
+  <ellipse cx="300" cy="722" rx="175" ry="20" fill="#3B1F32" opacity="0.1"/>
+  <!-- Hanger -->
+  <path d="M300 86 C300 68, 322 68, 322 86 C322 98, 300 106, 300 118 V132" stroke="#A98C59" stroke-width="5" stroke-linecap="round"/>
+  <path d="M196 190 L300 132 L404 190" stroke="#4D3628" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Longline Ribbed Mocha Cardigan -->
+  <path d="M204 186 C166 202, 122 290, 108 540 L170 546 L195 348 L182 678 C220 686, 265 688, 294 684 L294 252 L254 170 Z" fill="url(#mocha)" stroke="#5A3D2E" stroke-width="2"/>
+  <path d="M396 186 C434 202, 478 290, 492 540 L430 546 L405 348 L418 678 C380 686, 335 688, 306 684 L306 252 L346 170 Z" fill="url(#mocha)" stroke="#5A3D2E" stroke-width="2"/>
+  <path d="M204 186 C166 202, 122 290, 108 540 L170 546 L195 348 L182 678 C220 686, 265 688, 294 684 L294 252 L254 170 Z" fill="url(#rib2)"/>
+  <path d="M396 186 C434 202, 478 290, 492 540 L430 546 L405 348 L418 678 C380 686, 335 688, 306 684 L306 252 L346 170 Z" fill="url(#rib2)"/>
+  <!-- Placket & Tortoise Buttons -->
+  <rect x="286" y="250" width="28" height="434" rx="4" fill="#775240"/>
+  <circle cx="300" cy="306" r="8" fill="#D5B895"/>
+  <circle cx="300" cy="386" r="8" fill="#D5B895"/>
+  <circle cx="300" cy="466" r="8" fill="#D5B895"/>
+  <circle cx="300" cy="546" r="8" fill="#D5B895"/>
+  <!-- Deep Cozy Pockets -->
+  <rect x="204" y="492" width="68" height="84" rx="10" fill="#7C5644" stroke="#5A3D2E" stroke-width="1.5"/>
+  <rect x="328" y="492" width="68" height="84" rx="10" fill="#7C5644" stroke="#5A3D2E" stroke-width="1.5"/>
+  <text x="300" y="762" text-anchor="middle" fill="#512D45" font-family="Georgia, serif" font-size="18" letter-spacing="3">JAISE HO · LONGLINE CARDIGAN</text>
+</svg>

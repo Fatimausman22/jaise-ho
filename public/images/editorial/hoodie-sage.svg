@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F5F0"/>
+      <stop offset="100%" stop-color="#E7EAE3"/>
+    </linearGradient>
+    <linearGradient id="sageHood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9EB096"/>
+      <stop offset="100%" stop-color="#7E9176"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg3)"/>
+  <ellipse cx="300" cy="698" rx="175" ry="20" fill="#262322" opacity="0.09"/>
+  <!-- Hood -->
+  <path d="M228 195 C232 126, 262 104, 300 104 C338 104, 368 126, 372 195 C344 220, 256 220, 228 195 Z" fill="#899C81" stroke="#687B61" stroke-width="2"/>
+  <path d="M248 196 C254 146, 274 130, 300 130 C326 130, 346 146, 352 196 Z" fill="#6F8268"/>
+  <!-- Oversized Drop-Shoulder Fleece Hoodie Body -->
+  <path d="M226 196 C170 206, 114 278, 96 526 L168 536 L194 352 L188 634 C244 646, 356 646, 412 634 L406 352 L432 536 L504 526 C486 278, 430 206, 374 196 C344 218, 256 218, 226 196 Z" fill="url(#sageHood)" stroke="#687B61" stroke-width="2"/>
+  <!-- Drawstrings -->
+  <path d="M282 214 L278 308 M318 214 L322 308" stroke="#F8F4EE" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Kangaroo Pocket -->
+  <path d="M220 472 H380 L392 574 H208 Z" rx="12" fill="#85997D" stroke="#687B61" stroke-width="2"/>
+  <!-- Ribbed Cuffs & Hem -->
+  <rect x="96" y="502" width="74" height="32" rx="6" fill="#73876C"/>
+  <rect x="430" y="502" width="74" height="32" rx="6" fill="#73876C"/>
+  <rect x="188" y="608" width="224" height="30" rx="6" fill="#73876C"/>
+  <text x="300" y="756" text-anchor="middle" fill="#512D45" font-family="Georgia, serif" font-size="18" letter-spacing="3">JAISE HO · FLEECE HOODIE</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF6F0"/>
+      <stop offset="100%" stop-color="#EFE7DC"/>
+    </linearGradient>
+    <linearGradient id="knit1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7DCCB"/>
+      <stop offset="100%" stop-color="#D5C4AE"/>
+    </linearGradient>
+    <pattern id="cable1" width="24" height="36" patternUnits="userSpaceOnUse">
+      <path d="M12 0 C18 9, 6 18, 12 27 C18 31, 12 36, 12 36" stroke="#C3AF95" stroke-width="2" fill="none" opacity="0.55"/>
+      <path d="M4 0 V36 M20 0 V36" stroke="#C9B79F" stroke-width="1" opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg1)"/>
+  <ellipse cx="300" cy="705" rx="170" ry="22" fill="#512D45" opacity="0.09"/>
+  <!-- Wooden Hanger -->
+  <path d="M300 92 C300 74, 322 74, 322 92 C322 104, 300 112, 300 124 V138" stroke="#A98C59" stroke-width="5" stroke-linecap="round"/>
+  <path d="M196 196 L300 138 L404 196" stroke="#5A4030" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chunky Oatmeal Cable-Knit Cardigan -->
+  <path d="M202 192 C164 205, 118 286, 102 528 L168 538 L194 345 L186 640 C222 652, 265 654, 294 650 L294 260 L254 176 Z" fill="url(#knit1)" stroke="#B8A389" stroke-width="2"/>
+  <path d="M398 192 C436 205, 482 286, 498 528 L432 538 L406 345 L414 640 C378 652, 335 654, 306 650 L306 260 L346 176 Z" fill="url(#knit1)" stroke="#B8A389" stroke-width="2"/>
+  <!-- Cable Knit Texture Overlay -->
+  <path d="M202 192 C164 205, 118 286, 102 528 L168 538 L194 345 L186 640 C222 652, 265 654, 294 650 L294 260 L254 176 Z" fill="url(#cable1)"/>
+  <path d="M398 192 C436 205, 482 286, 498 528 L432 538 L406 345 L414 640 C378 652, 335 654, 306 650 L306 260 L346 176 Z" fill="url(#cable1)"/>
+  <!-- Ribbed Placket & Wooden Buttons -->
+  <rect x="285" y="256" width="30" height="394" rx="4" fill="#DDD0BD" stroke="#BCA78E" stroke-width="1.5"/>
+  <circle cx="300" cy="310" r="8" fill="#6F4F3A"/>
+  <circle cx="300" cy="385" r="8" fill="#6F4F3A"/>
+  <circle cx="300" cy="460" r="8" fill="#6F4F3A"/>
+  <circle cx="300" cy="535" r="8" fill="#6F4F3A"/>
+  <!-- Patch Pockets -->
+  <rect x="206" y="485" width="66" height="76" rx="10" fill="#DFD2BF" stroke="#BFA98E" stroke-width="1.5"/>
+  <rect x="328" y="485" width="66" height="76" rx="10" fill="#DFD2BF" stroke="#BFA98E" stroke-width="1.5"/>
+  <!-- Ribbed Cuffs & Hem -->
+  <rect x="102" y="505" width="68" height="32" rx="6" fill="#D2C0A8"/>
+  <rect x="430" y="505" width="68" height="32" rx="6" fill="#D2C0A8"/>
+  <text x="300" y="756" text-anchor="middle" fill="#512D45" font-family="Georgia, serif" font-size="18" letter-spacing="3">JAISE HO · WINTER KNITWEAR</text>
+</svg>
