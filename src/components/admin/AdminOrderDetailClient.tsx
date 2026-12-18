@@ -16,6 +16,8 @@ interface OrderDetailProps {
     shipping_city: string;
     order_notes: string | null;
     order_status: string;
+    payment_method: string;
+    payment_reference: string | null;
     payment_status: string;
     subtotal_paisa: number;
     shipping_fee_paisa: number;
@@ -91,6 +93,14 @@ export function AdminOrderDetailClient({ order, items, history, tbyp }: OrderDet
         <p className="mt-2 text-sm text-[var(--color-charcoal)]">
           <strong>Delivery:</strong> {order.shipping_address}
           {order.shipping_area ? `, ${order.shipping_area}` : ""}, {order.shipping_city}
+        </p>
+        <p className="mt-2 text-sm text-[var(--color-charcoal)]">
+          <strong>Payment:</strong> {order.payment_method.replace("_", " ")} ({order.payment_status.toUpperCase()})
+          {order.payment_reference ? (
+            <span className="ml-2 rounded bg-[var(--color-ivory)] px-2 py-0.5 font-mono text-xs text-[var(--color-plum)]">
+              Ref / TID: {order.payment_reference}
+            </span>
+          ) : null}
         </p>
         {order.order_notes && (
           <p className="mt-1 text-xs text-[var(--color-muted)]">

@@ -4,7 +4,7 @@ import { getDb } from "@/lib/db/client";
 import { assertAdminApi, logAdminAction } from "@/lib/auth/admin-guard";
 
 const updateSettingSchema = z.object({
-  key: z.enum(["announcement", "shipping", "tryBeforePay", "contact", "policies"]),
+  key: z.enum(["announcement", "shipping", "tryBeforePay", "contact", "policies", "payments"]),
   value: z.record(z.unknown()),
 });
 

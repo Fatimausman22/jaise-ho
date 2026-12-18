@@ -2,13 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ShieldCheck, Truck } from "lucide-react";
+import { Building2, ShieldCheck, Smartphone, Truck } from "lucide-react";
 import { formatPKR } from "@/lib/utils";
 import type { CartSummary } from "@/lib/cart/cart-service";
+import type { SiteSettingsMap } from "@/lib/db/seed-data";
 
 interface CheckoutClientProps {
   cart: CartSummary;
   supportedCities: string[];
+  paymentsConfig: SiteSettingsMap["payments"];
   tbypConfig: {
     enabled: boolean;
     eligibleCities: string[];
@@ -29,6 +31,7 @@ interface CheckoutClientProps {
 export function CheckoutClient({
   cart,
   supportedCities,
+  paymentsConfig,
   tbypConfig,
   defaultValues,
 }: CheckoutClientProps) {
@@ -42,6 +45,8 @@ export function CheckoutClient({
     shippingCity: defaultValues.city || supportedCities[0] || "Lahore",
     shippingPostalCode: defaultValues.postalCode,
     orderNotes: "",
+    paymentMethod: "COD" as "COD" | "JAZZCASH" | "EASYPAISA" | "BANK_TRANSFER",
+    paymentReference: "",
     requestTryBeforePay: false,
     tryBeforePayPolicyAccepted: false,
   });
@@ -60,10 +65,7 @@ export function CheckoutClient({
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...form,
-          paymentMethod: "COD",
-        }),
+        body: JSON.stringify(form),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -204,22 +206,143 @@ export function CheckoutClient({
           </div>
         </section>
 
-        {/* Payment Method (COD) */}
+        {/* Payment Methods (COD, JazzCash, EasyPaisa, Bank Transfer / Raast) */}
         <section className="rounded-2xl border border-[var(--color-border)] bg-white p-6">
           <h2 className="font-editorial text-2xl font-semibold text-[var(--color-plum)]">
-            Payment Method
+            Payment Method (PKR)
           </h2>
-          <div className="mt-3 flex items-start gap-3 rounded-xl border-2 border-[var(--color-plum)] bg-[var(--color-ivory)]/60 p-4">
-            <Truck className="mt-0.5 h-5 w-5 text-[var(--color-plum)]" />
-            <div>
-              <p className="text-sm font-semibold text-[var(--color-charcoal)]">
-                Cash on Delivery (COD) — PKR
-              </p>
-              <p className="text-xs text-[var(--color-muted)]">
-                Pay in cash in Pakistani Rupees upon delivery. For approved Try Before You Pay orders, payment is collected only after the agreed try-on step for items you keep.
-              </p>
-            </div>
+          <p className="mt-1 text-xs text-[var(--color-muted)]">
+            Choose Cash on Delivery or transfer via JazzCash, EasyPaisa, or Bank/Raast.
+          </p>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {paymentsConfig.codEnabled && (
+              <button
+                type="button"
+                onClick={() => setForm({ ...form, paymentMethod: "COD", paymentReference: "" })}
+                className={`flex items-start gap-3 rounded-xl border-2 p-3.5 text-left transition ${
+                  form.paymentMethod === "COD"
+                    ? "border-[var(--color-plum)] bg-[var(--color-ivory)]/70"
+                    : "border-[var(--color-border)] bg-white hover:border-[var(--color-plum)]/40"
+                }`}
+              >
+                <Truck className="mt-0.5 h-5 w-5 shrink-0 text-[var(--color-plum)]" />
+                <div>
+                  <p className="text-sm font-semibold text-[var(--color-charcoal)]">Cash on Delivery</p>
+                  <p className="text-[11px] text-[var(--color-muted)]">Pay cash in PKR at your doorstep</p>
+                </div>
+              </button>
+            )}
+
+            {paymentsConfig.jazzcashEnabled && (
+              <button
+                type="button"
+                onClick={() =>
+                  setForm({ ...form, paymentMethod: "JAZZCASH", requestTryBeforePay: false })
+                }
+                className={`flex items-start gap-3 rounded-xl border-2 p-3.5 text-left transition ${
+                  form.paymentMethod === "JAZZCASH"
+                    ? "border-[var(--color-plum)] bg-[var(--color-ivory)]/70"
+                    : "border-[var(--color-border)] bg-white hover:border-[var(--color-plum)]/40"
+                }`}
+              >
+                <Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-[#B71C1C]" />
+                <div>
+                  <p className="text-sm font-semibold text-[var(--color-charcoal)]">JazzCash</p>
+                  <p className="text-[11px] text-[var(--color-muted)]">Mobile wallet transfer + TID</p>
+                </div>
+              </button>
+            )}
+
+            {paymentsConfig.easypaisaEnabled && (
+              <button
+                type="button"
+                onClick={() =>
+                  setForm({ ...form, paymentMethod: "EASYPAISA", requestTryBeforePay: false })
+                }
+                className={`flex items-start gap-3 rounded-xl border-2 p-3.5 text-left transition ${
+                  form.paymentMethod === "EASYPAISA"
+                    ? "border-[var(--color-plum)] bg-[var(--color-ivory)]/70"
+                    : "border-[var(--color-border)] bg-white hover:border-[var(--color-plum)]/40"
+                }`}
+              >
+                <Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+                <div>
+                  <p className="text-sm font-semibold text-[var(--color-charcoal)]">EasyPaisa</p>
+                  <p className="text-[11px] text-[var(--color-muted)]">Mobile wallet transfer + TID</p>
+                </div>
+              </button>
+            )}
+
+            {paymentsConfig.bankTransferEnabled && (
+              <button
+                type="button"
+                onClick={() =>
+                  setForm({ ...form, paymentMethod: "BANK_TRANSFER", requestTryBeforePay: false })
+                }
+                className={`flex items-start gap-3 rounded-xl border-2 p-3.5 text-left transition ${
+                  form.paymentMethod === "BANK_TRANSFER"
+                    ? "border-[var(--color-plum)] bg-[var(--color-ivory)]/70"
+                    : "border-[var(--color-border)] bg-white hover:border-[var(--color-plum)]/40"
+                }`}
+              >
+                <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--color-plum)]" />
+                <div>
+                  <p className="text-sm font-semibold text-[var(--color-charcoal)]">
+                    Bank Transfer / Raast
+                  </p>
+                  <p className="text-[11px] text-[var(--color-muted)]">IBFT or Raast transfer + Reference</p>
+                </div>
+              </button>
+            )}
           </div>
+
+          {/* Transfer Details & Transaction Reference Input */}
+          {form.paymentMethod !== "COD" && (
+            <div className="mt-4 space-y-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-ivory)]/70 p-4 text-xs">
+              {form.paymentMethod === "JAZZCASH" && (
+                <div>
+                  <p className="font-semibold text-[var(--color-plum)]">JazzCash Transfer Details</p>
+                  <p className="mt-1">Account Title: <strong>{paymentsConfig.jazzcashAccountTitle}</strong></p>
+                  <p>JazzCash Number: <strong className="font-mono">{paymentsConfig.jazzcashNumber}</strong></p>
+                </div>
+              )}
+              {form.paymentMethod === "EASYPAISA" && (
+                <div>
+                  <p className="font-semibold text-[var(--color-plum)]">EasyPaisa Transfer Details</p>
+                  <p className="mt-1">Account Title: <strong>{paymentsConfig.easypaisaAccountTitle}</strong></p>
+                  <p>EasyPaisa Number: <strong className="font-mono">{paymentsConfig.easypaisaNumber}</strong></p>
+                </div>
+              )}
+              {form.paymentMethod === "BANK_TRANSFER" && (
+                <div>
+                  <p className="font-semibold text-[var(--color-plum)]">Bank / Raast Transfer Details</p>
+                  <p className="mt-1">Bank: <strong>{paymentsConfig.bankName}</strong></p>
+                  <p>Account Title: <strong>{paymentsConfig.bankAccountTitle}</strong></p>
+                  <p>IBAN / Account: <strong className="font-mono">{paymentsConfig.bankIban}</strong></p>
+                </div>
+              )}
+
+              <div>
+                <label htmlFor="co-tid" className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--color-charcoal)]">
+                  Transaction ID / Transfer Reference (TID) *
+                </label>
+                <input
+                  id="co-tid"
+                  type="text"
+                  required
+                  minLength={4}
+                  placeholder="Enter your JazzCash / EasyPaisa / Bank TID"
+                  value={form.paymentReference}
+                  onChange={(e) => setForm({ ...form, paymentReference: e.target.value })}
+                  className="mt-1 w-full rounded-lg border border-[var(--color-border)] bg-white px-3 py-2 text-sm"
+                />
+                <p className="mt-1 text-[11px] text-[var(--color-muted)]">
+                  Our team will verify your transfer reference before dispatch.
+                </p>
+              </div>
+            </div>
+          )}
         </section>
 
         {/* Try Before You Pay Request */}
@@ -316,7 +439,7 @@ export function CheckoutClient({
             <dd>{cart.shippingFeePaisa === 0 ? "Free" : formatPKR(cart.shippingFeePaisa)}</dd>
           </div>
           <div className="flex justify-between border-t border-[var(--color-border)] pt-3 text-base font-bold text-[var(--color-plum)]">
-            <dt>Total Payable (COD)</dt>
+            <dt>Total Payable ({form.paymentMethod.replace("_", " ")})</dt>
             <dd>{formatPKR(cart.totalPaisa)}</dd>
           </div>
         </dl>
@@ -326,7 +449,9 @@ export function CheckoutClient({
           disabled={submitting}
           className="mt-6 w-full rounded-full bg-[var(--color-terracotta)] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[var(--color-terracotta-dark)] disabled:opacity-60"
         >
-          {submitting ? "Placing Order..." : `Confirm COD Order (${formatPKR(cart.totalPaisa)})`}
+          {submitting
+            ? "Placing Order..."
+            : `Confirm Order (${formatPKR(cart.totalPaisa)})`}
         </button>
       </aside>
     </form>

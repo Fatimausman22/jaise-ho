@@ -20,7 +20,8 @@ const checkoutSchema = z.object({
   shippingCity: z.string().trim().min(2, "City is required.").max(80),
   shippingPostalCode: z.string().trim().max(20).optional().or(z.literal("")),
   orderNotes: z.string().trim().max(500).optional().or(z.literal("")),
-  paymentMethod: z.literal("COD"),
+  paymentMethod: z.enum(["COD", "JAZZCASH", "EASYPAISA", "BANK_TRANSFER"]),
+  paymentReference: z.string().trim().max(120).optional().or(z.literal("")),
   requestTryBeforePay: z.boolean().optional().default(false),
   tryBeforePayPolicyAccepted: z.boolean().optional().default(false),
 });
@@ -55,6 +56,18 @@ export async function POST(request: Request) {
     }
 
     const input = parsed.data;
+    if (
+      input.paymentMethod !== "COD" &&
+      (!input.paymentReference || input.paymentReference.trim().length < 4)
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            "Please enter your JazzCash, EasyPaisa, or Bank Transfer Transaction ID / Reference.",
+        },
+        { status: 400 }
+      );
+    }
     if (input.requestTryBeforePay && !input.tryBeforePayPolicyAccepted) {
       return NextResponse.json(
         { error: "Please acknowledge the Try Before You Pay eligibility policy before requesting it." },
@@ -162,9 +175,9 @@ export async function POST(request: Request) {
         `INSERT INTO orders
          (id, order_number, user_id, customer_name, customer_phone, customer_email,
           shipping_address, shipping_area, shipping_city, shipping_postal_code, order_notes,
-          payment_method, payment_status, order_status,
+          payment_method, payment_reference, payment_status, order_status,
           subtotal_paisa, shipping_fee_paisa, discount_paisa, total_paisa, currency)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'COD', 'pending', 'pending', ?, ?, ?, ?, 'PKR')`
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'pending', ?, ?, ?, ?, 'PKR')`
       ).run(
         orderId,
         orderNumber,
@@ -177,6 +190,8 @@ export async function POST(request: Request) {
         input.shippingCity,
         input.shippingPostalCode || null,
         input.orderNotes || null,
+        input.paymentMethod,
+        input.paymentReference ? input.paymentReference.trim() : null,
         subtotalPaisa,
         shippingFeePaisa,
         discountPaisa,
@@ -205,10 +220,15 @@ export async function POST(request: Request) {
         );
       }
 
+      const historyNote =
+        input.paymentMethod === "COD"
+          ? "COD order placed by customer."
+          : `${input.paymentMethod.replace("_", " ")} order placed (Ref: ${input.paymentReference?.trim() || "N/A"}) — awaiting payment verification.`;
+
       db.prepare(
         `INSERT INTO order_status_history (id, order_id, status, note, changed_by_user_id)
-         VALUES (?, ?, 'pending', 'COD order placed by customer.', ?)`
-      ).run(crypto.randomUUID(), orderId, user?.id ?? null);
+         VALUES (?, ?, 'pending', ?, ?)`
+      ).run(crypto.randomUUID(), orderId, historyNote, user?.id ?? null);
 
       let tbypStatus: string | null = null;
       if (input.requestTryBeforePay) {

@@ -26,6 +26,7 @@ export default async function OrderConfirmationPage({
     customer_name: string;
     shipping_city: string;
     payment_method: string;
+    payment_reference: string | null;
     order_status: string;
     subtotal_paisa: number;
     shipping_fee_paisa: number;
@@ -34,7 +35,7 @@ export default async function OrderConfirmationPage({
   }>(
     db
       .prepare(
-        `SELECT id, order_number, customer_name, shipping_city, payment_method, order_status,
+        `SELECT id, order_number, customer_name, shipping_city, payment_method, payment_reference, order_status,
                 subtotal_paisa, shipping_fee_paisa, total_paisa, created_at
          FROM orders WHERE order_number = ?`
       )
@@ -85,7 +86,12 @@ export default async function OrderConfirmationPage({
           </div>
           <div>
             <p className="text-xs text-[var(--color-muted)]">Payment</p>
-            <p className="font-semibold">{order.payment_method} (PKR)</p>
+            <p className="font-semibold">{order.payment_method.replace("_", " ")} (PKR)</p>
+            {order.payment_reference && (
+              <p className="mt-0.5 font-mono text-[11px] text-[var(--color-muted)]">
+                Ref: {order.payment_reference}
+              </p>
+            )}
           </div>
           <div>
             <p className="text-xs text-[var(--color-muted)]">Placed On</p>

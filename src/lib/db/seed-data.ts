@@ -36,6 +36,19 @@ export interface SiteSettingsMap {
     terms: string;
     collaborationTerms: string;
   };
+  payments: {
+    codEnabled: boolean;
+    jazzcashEnabled: boolean;
+    jazzcashAccountTitle: string;
+    jazzcashNumber: string;
+    easypaisaEnabled: boolean;
+    easypaisaAccountTitle: string;
+    easypaisaNumber: string;
+    bankTransferEnabled: boolean;
+    bankName: string;
+    bankAccountTitle: string;
+    bankIban: string;
+  };
 }
 
 export const DEFAULT_SITE_SETTINGS: SiteSettingsMap = {
@@ -90,6 +103,19 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsMap = {
       "DRAFT TERMS OF SERVICE (Owner Review Required): All prices are listed in Pakistani Rupees (PKR). Product availability is confirmed on the server at checkout. Demo catalogue entries are clearly labelled until replaced with verified production inventory. Local Pakistani consumer protection, e-commerce, tax, and courier terms should be legally reviewed by the brand owner prior to commercial launch.",
     collaborationTerms:
       "DRAFT COLLABORATION TERMS (Owner Review Required): Submitting a design idea to Jaise Ho does NOT transfer ownership of your work. If Jaise Ho selects a submission for production, both parties will sign written licensing, attribution, and compensation/royalty terms before manufacturing or sale.",
+  },
+  payments: {
+    codEnabled: true,
+    jazzcashEnabled: true,
+    jazzcashAccountTitle: "Jaise Ho Store (Demo)",
+    jazzcashNumber: "0300-0000000 (Update in Admin)",
+    easypaisaEnabled: true,
+    easypaisaAccountTitle: "Jaise Ho Store (Demo)",
+    easypaisaNumber: "0345-0000000 (Update in Admin)",
+    bankTransferEnabled: true,
+    bankName: "Meezan Bank / Raast (Demo)",
+    bankAccountTitle: "Jaise Ho Store (Demo)",
+    bankIban: "PK00MEZN0000000000000000 (Update in Admin)",
   },
 };
 

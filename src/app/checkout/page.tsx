@@ -67,6 +67,7 @@ export default async function CheckoutPage() {
       <CheckoutClient
         cart={cart}
         supportedCities={settings.shipping.supportedCities}
+        paymentsConfig={settings.payments}
         tbypConfig={settings.tryBeforePay}
         defaultValues={{
           name: defaultAddress?.full_name || user?.full_name || "",

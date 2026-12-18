@@ -23,6 +23,8 @@ export default async function AdminOrderDetailPage({
     shipping_city: string;
     order_notes: string | null;
     order_status: string;
+    payment_method: string;
+    payment_reference: string | null;
     payment_status: string;
     subtotal_paisa: number;
     shipping_fee_paisa: number;

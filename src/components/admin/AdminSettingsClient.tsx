@@ -19,6 +19,7 @@ export function AdminSettingsClient({ settings }: { settings: SiteSettingsMap })
   const [tbypSummary, setTbypSummary] = useState(settings.tryBeforePay.policySummary);
   const [contact, setContact] = useState(settings.contact);
   const [policies, setPolicies] = useState(settings.policies);
+  const [payments, setPayments] = useState(settings.payments);
   const [msg, setMsg] = useState<string | null>(null);
 
   async function saveSection(key: keyof SiteSettingsMap, value: Record<string, unknown>) {
@@ -125,6 +126,43 @@ export function AdminSettingsClient({ settings }: { settings: SiteSettingsMap })
           className="rounded-full bg-[var(--color-plum)] px-5 py-2 text-xs font-semibold text-white"
         >
           Save Try Before You Pay Settings
+        </button>
+      </section>
+
+      {/* Payment Accounts (COD, JazzCash, EasyPaisa, Bank/Raast) */}
+      <section className="space-y-3 rounded-2xl border border-[var(--color-border)] bg-white p-6">
+        <h2 className="font-editorial text-xl font-semibold text-[var(--color-plum)]">
+          Payment Accounts (COD, JazzCash, EasyPaisa &amp; Bank / Raast)
+        </h2>
+        <div className="flex flex-wrap gap-4 text-xs">
+          <label className="flex items-center gap-1.5">
+            <input type="checkbox" checked={payments.codEnabled} onChange={(e) => setPayments({ ...payments, codEnabled: e.target.checked })} />
+            COD
+          </label>
+          <label className="flex items-center gap-1.5">
+            <input type="checkbox" checked={payments.jazzcashEnabled} onChange={(e) => setPayments({ ...payments, jazzcashEnabled: e.target.checked })} />
+            JazzCash
+          </label>
+          <label className="flex items-center gap-1.5">
+            <input type="checkbox" checked={payments.easypaisaEnabled} onChange={(e) => setPayments({ ...payments, easypaisaEnabled: e.target.checked })} />
+            EasyPaisa
+          </label>
+          <label className="flex items-center gap-1.5">
+            <input type="checkbox" checked={payments.bankTransferEnabled} onChange={(e) => setPayments({ ...payments, bankTransferEnabled: e.target.checked })} />
+            Bank / Raast
+          </label>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <input value={payments.jazzcashAccountTitle} onChange={(e) => setPayments({ ...payments, jazzcashAccountTitle: e.target.value })} placeholder="JazzCash Account Title" className="rounded-xl border px-3 py-2" />
+          <input value={payments.jazzcashNumber} onChange={(e) => setPayments({ ...payments, jazzcashNumber: e.target.value })} placeholder="JazzCash Mobile Number" className="rounded-xl border px-3 py-2" />
+          <input value={payments.easypaisaAccountTitle} onChange={(e) => setPayments({ ...payments, easypaisaAccountTitle: e.target.value })} placeholder="EasyPaisa Account Title" className="rounded-xl border px-3 py-2" />
+          <input value={payments.easypaisaNumber} onChange={(e) => setPayments({ ...payments, easypaisaNumber: e.target.value })} placeholder="EasyPaisa Mobile Number" className="rounded-xl border px-3 py-2" />
+          <input value={payments.bankName} onChange={(e) => setPayments({ ...payments, bankName: e.target.value })} placeholder="Bank Name" className="rounded-xl border px-3 py-2" />
+          <input value={payments.bankAccountTitle} onChange={(e) => setPayments({ ...payments, bankAccountTitle: e.target.value })} placeholder="Bank Account Title" className="rounded-xl border px-3 py-2" />
+          <input value={payments.bankIban} onChange={(e) => setPayments({ ...payments, bankIban: e.target.value })} placeholder="IBAN / Raast ID" className="rounded-xl border px-3 py-2 sm:col-span-2" />
+        </div>
+        <button type="button" onClick={() => saveSection("payments", payments)} className="rounded-full bg-[var(--color-plum)] px-5 py-2 text-xs font-semibold text-white">
+          Save Payment Accounts
         </button>
       </section>
 

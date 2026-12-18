@@ -7,7 +7,9 @@ let dbInstance: DatabaseSync | null = null;
 let initializedPath: string | null = null;
 
 function resolveDbPath(): string {
-  const configured = process.env.SQLITE_DB_PATH || "./data/jaise-ho.db";
+  const configured =
+    process.env.SQLITE_DB_PATH ||
+    (process.env.VERCEL === "1" ? "/tmp/jaise-ho.db" : "./data/jaise-ho.db");
   if (configured === ":memory:") return ":memory:";
   return path.isAbsolute(configured)
     ? configured
